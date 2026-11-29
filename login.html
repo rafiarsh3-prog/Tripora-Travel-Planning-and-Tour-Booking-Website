@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Tripora</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+<nav class="navbar"><a class="logo" href="index.html">TRIPORA</a>
+<ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#how">How it works</a></li><li><a href="index.html#portals">Portals</a></li></ul>
+<div class="nav-actions"><a class="btn" href="login.html">Login</a></div></nav>
+</header>
+<section class="page-banner"><h1>Portal Login</h1><p>Select your role and sign in.</p></section>
+<section class="content">
+<form class="form-box" id="loginForm" novalidate>
+<h2>Login</h2>
+<div class="form-group"><label for="email">Email</label><input type="email" id="email" placeholder="name@example.com"></div>
+<div class="form-group"><label for="password">Password</label><input type="password" id="password" placeholder="Password"></div>
+<div class="form-group"><label for="role">Login as</label><select id="role">
+<option>Traveler</option><option>Administrator</option><option>Tour Guide</option><option>Hotel Manager</option><option>Transport Provider</option></select></div>
+<button type="submit">Login</button>
+<div class="err" id="loginErr"></div>
+<p class="small" style="margin-top:12px">New traveler? <a href="register.html">Register here</a>.</p>
+</form>
+<div class="form-box notice" style="margin-top:18px"><strong>Demo accounts</strong>
+<table><tr><th>Role</th><th>Email</th><th>Password</th></tr>
+<tr><td>Traveler</td><td>traveler@tripora.com</td><td>1234</td></tr>
+<tr><td>Administrator</td><td>admin@tripora.com</td><td>admin123</td></tr>
+<tr><td>Tour Guide</td><td>guide@tripora.com</td><td>guide123</td></tr>
+<tr><td>Hotel Manager</td><td>hotel@tripora.com</td><td>hotel123</td></tr>
+<tr><td>Transport Provider</td><td>transport@tripora.com</td><td>transport123</td></tr></table></div>
+</section>
+<footer class="footer"><h2>TRIPORA</h2><p>Plan your journey. Explore the world.</p><p id="contactLine">© 2026 Tripora. All rights reserved.</p></footer>
+<script src="js/common.js"></script>
+<script src="js/login.js"></script>
+</body></html>

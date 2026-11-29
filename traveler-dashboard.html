@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traveler Portal | Tripora</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="portal-top"><div style="display:flex;gap:14px;align-items:center"><a class="logo" href="index.html">TRIPORA</a><span class="role-tag">Traveler Portal</span></div>
+<div class="right"><span>Hello, <strong id="userName"></strong></span><button id="logoutBtn" type="button">Logout</button></div></header>
+<div class="portal"><aside class="sidebar">
+<button class="active" data-panel="pHome">Overview</button>
+<button data-panel="pBrowse">Destinations &amp; Packages</button>
+<button data-panel="pStay">Hotels &amp; Transport</button>
+<button data-panel="pPlan">Itinerary Planner</button>
+<button data-panel="pBudget">Budget Planner</button>
+<button data-panel="pBook">Booking Request</button>
+<button data-panel="pMy">My Bookings</button>
+<button data-panel="pReview">Reviews</button>
+<button data-panel="pProfile">My Profile</button>
+</aside><main class="main">
+<section id="pHome" class="panel-page active"><h2>Traveler Overview</h2><p class="muted">Welcome to your travel workspace.</p>
+<div class="stats four">
+<div class="stat"><span class="muted">My bookings</span><strong id="stBook">0</strong></div>
+<div class="stat"><span class="muted">Itinerary items</span><strong id="stItin">0</strong></div>
+<div class="stat"><span class="muted">Reviews given</span><strong id="stRev">0</strong></div>
+<div class="stat"><span class="muted">Packages available</span><strong id="stPack">0</strong></div></div>
+<div class="panel"><h3>Announcement</h3><p id="homeAnn" class="muted"></p></div></section>
+
+<section id="pBrowse" class="panel-page"><h2>Destinations &amp; Packages</h2>
+<div class="form-group"><input id="searchBox" placeholder="Search destinations or packages..."></div>
+<h3>Destinations</h3><div class="cards-sm" id="destList"></div>
+<h3 style="margin-top:28px">Tour Packages</h3><div class="cards-sm" id="packList"></div></section>
+
+<section id="pStay" class="panel-page"><h2>Hotels &amp; Transport</h2><p class="muted">Information only — managed by hotel managers and transport providers.</p>
+<div class="panel"><h3>Hotels &amp; Rooms</h3><div class="table-wrap"><table><thead><tr><th>Hotel</th><th>Room</th><th>Capacity</th><th>Price / night</th><th>Status</th></tr></thead><tbody id="hotelBody"></tbody></table></div></div>
+<div class="panel"><h3>Transport Routes</h3><div class="table-wrap"><table><thead><tr><th>Route</th><th>Vehicle</th><th>Capacity</th><th>Fare</th><th>Status</th></tr></thead><tbody id="transBody"></tbody></table></div></div></section>
+
+<section id="pPlan" class="panel-page"><h2>Itinerary Planner</h2>
+<form id="itinForm" class="form-box" novalidate><h3>FORM 1 · Add itinerary item</h3>
+<div class="row2"><div class="form-group"><label for="itTitle">Destination / activity *</label><input id="itTitle" placeholder="e.g. Visit Inani Beach"></div>
+<div class="form-group"><label for="itDate">Date *</label><input type="date" id="itDate"></div></div>
+<div class="form-group"><label for="itNote">Note</label><input id="itNote" placeholder="Optional note"></div>
+<button type="submit">Add to Itinerary</button></form>
+<div class="panel"><h3>My Itinerary</h3><ul class="item-list" id="itinList"></ul></div></section>
+
+<section id="pBudget" class="panel-page"><h2>Budget Planner</h2>
+<form id="budgetForm" class="form-box" novalidate><h3>FORM 2 · Estimate trip budget</h3>
+<div class="row2"><div class="form-group"><label for="bgPack">Tour package</label><select id="bgPack"></select></div>
+<div class="form-group"><label for="bgPeople">Travelers *</label><input type="number" id="bgPeople" min="1" value="1"></div></div>
+<div class="row2"><div class="form-group"><label for="bgNights">Hotel nights</label><input type="number" id="bgNights" min="0" value="0"></div>
+<div class="form-group"><label for="bgRoom">Room (price / night)</label><select id="bgRoom"></select></div></div>
+<div class="row2"><div class="form-group"><label for="bgRoute">Transport route (fare / person)</label><select id="bgRoute"></select></div>
+<div class="form-group"><label for="bgOther">Other costs (৳)</label><input type="number" id="bgOther" min="0" value="0"></div></div>
+<button type="submit">Calculate</button></form>
+<div class="panel"><h3>Estimated Total</h3><div id="budgetResult" class="muted">Fill the form and press Calculate.</div></div></section>
+
+<section id="pBook" class="panel-page"><h2>Booking Request</h2>
+<form id="bookForm" class="form-box" novalidate><h3>FORM 3 · Request a tour booking</h3>
+<div class="form-group"><label for="bkPack">Tour package *</label><select id="bkPack"></select></div>
+<div class="row2"><div class="form-group"><label for="bkDate">Preferred date *</label><input type="date" id="bkDate"></div>
+<div class="form-group"><label for="bkPeople">Number of travelers *</label><input type="number" id="bkPeople" min="1" value="1"></div></div>
+<div class="form-group"><label for="bkNote">Special request</label><textarea id="bkNote"></textarea></div>
+<button type="submit">Submit Request</button></form></section>
+
+<section id="pMy" class="panel-page"><h2>My Bookings</h2><p class="muted">Status is updated by the Administrator.</p>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Package</th><th>Date</th><th>People</th><th>Status</th><th>Tour</th><th>Action</th></tr></thead><tbody id="myBody"></tbody></table></div></div></section>
+
+<section id="pReview" class="panel-page"><h2>Reviews &amp; Ratings</h2>
+<form id="revForm" class="form-box" novalidate><h3>FORM 4 · Review a completed tour</h3>
+<div class="form-group"><label for="rvBooking">Completed tour *</label><select id="rvBooking"></select></div>
+<div class="form-group"><label for="rvRating">Rating *</label><select id="rvRating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+<div class="form-group"><label for="rvText">Your review *</label><textarea id="rvText"></textarea></div>
+<button type="submit">Submit Review</button></form>
+<div class="panel"><h3>My Reviews</h3><ul class="item-list" id="revList"></ul></div></section>
+
+<section id="pProfile" class="panel-page"><h2>My Profile</h2>
+<form id="profForm" class="form-box" novalidate><h3>FORM 5 · Update profile</h3>
+<div class="form-group"><label for="pfName">Full name *</label><input id="pfName"></div>
+<div class="form-group"><label for="pfPhone">Phone *</label><input id="pfPhone"></div>
+<div class="form-group"><label for="pfPass">New password (leave blank to keep)</label><input type="password" id="pfPass"></div>
+<button type="submit">Save Profile</button></form>
+<div class="panel"><h3>Account</h3><p id="profCard" class="muted"></p></div></section>
+</main></div>
+<script src="js/common.js"></script>
+<script src="js/traveler.js"></script>
+</body></html>
