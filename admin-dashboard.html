@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administrator Portal | Tripora</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="portal-top"><div style="display:flex;gap:14px;align-items:center"><a class="logo" href="index.html">TRIPORA</a><span class="role-tag">Administrator</span></div>
+<div class="right"><span>Hello, <strong id="userName"></strong></span><button id="logoutBtn" type="button">Logout</button></div></header>
+<div class="portal"><aside class="sidebar">
+<button class="active" data-panel="aHome">Overview</button>
+<button data-panel="aUsers">Manage Users</button>
+<button data-panel="aDest">Destinations</button>
+<button data-panel="aPack">Tour Packages</button>
+<button data-panel="aBook">Booking Requests</button>
+<button data-panel="aGuide">Tour Guides</button>
+<button data-panel="aSite">Website Info</button>
+</aside><main class="main">
+<section id="aHome" class="panel-page active"><h2>Administrator Overview</h2>
+<div class="stats four">
+<div class="stat"><span class="muted">Total users</span><strong id="sUsers">0</strong></div>
+<div class="stat"><span class="muted">Booking requests</span><strong id="sBook">0</strong></div>
+<div class="stat"><span class="muted">Pending</span><strong id="sPend">0</strong></div>
+<div class="stat"><span class="muted">Tour packages</span><strong id="sPack">0</strong></div></div>
+<div class="panel"><h3>Provider listings</h3><p class="muted" id="provInfo"></p></div></section>
+
+<section id="aUsers" class="panel-page"><h2>Manage Users</h2>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody id="userBody"></tbody></table></div></div></section>
+
+<section id="aDest" class="panel-page"><h2>Destinations</h2>
+<form id="destForm" class="form-box" novalidate><h3>FORM 1 · Add destination</h3>
+<div class="row2"><div class="form-group"><label for="dName">Name *</label><input id="dName"></div><div class="form-group"><label for="dLoc">Location *</label><input id="dLoc"></div></div>
+<div class="form-group"><label for="dImg">Image URL</label><input id="dImg" placeholder="https://..."></div>
+<div class="form-group"><label for="dDesc">Description *</label><textarea id="dDesc"></textarea></div>
+<button type="submit">Add Destination</button></form>
+<div class="panel"><h3>All destinations</h3><ul class="item-list" id="destList"></ul></div></section>
+
+<section id="aPack" class="panel-page"><h2>Tour Packages</h2>
+<form id="packForm" class="form-box" novalidate><h3>FORM 2 · Add tour package</h3>
+<div class="form-group"><label for="pTitle">Package title *</label><input id="pTitle"></div>
+<div class="row2"><div class="form-group"><label for="pDest">Destination *</label><select id="pDest"></select></div>
+<div class="form-group"><label for="pDays">Duration (days) *</label><input type="number" id="pDays" min="1" value="2"></div></div>
+<div class="row2"><div class="form-group"><label for="pPrice">Price (৳) *</label><input type="number" id="pPrice" min="1"></div>
+<div class="form-group"><label for="pInc">Inclusions *</label><input id="pInc"></div></div>
+<button type="submit">Add Package</button></form>
+<div class="panel"><h3>All packages</h3><div class="table-wrap"><table><thead><tr><th>Title</th><th>Destination</th><th>Days</th><th>Price</th><th>Action</th></tr></thead><tbody id="packBody"></tbody></table></div></div></section>
+
+<section id="aBook" class="panel-page"><h2>Booking Requests</h2>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Traveler</th><th>Package</th><th>Date</th><th>People</th><th>Status</th><th>Guide</th><th>Action</th></tr></thead><tbody id="bookBody"></tbody></table></div></div>
+<form id="assignForm" class="form-box" novalidate><h3>FORM 3 · Assign tour guide</h3>
+<div class="row2"><div class="form-group"><label for="asBooking">Confirmed booking *</label><select id="asBooking"></select></div>
+<div class="form-group"><label for="asGuide">Tour guide *</label><select id="asGuide"></select></div></div>
+<button type="submit">Assign Guide</button></form></section>
+
+<section id="aGuide" class="panel-page"><h2>Tour Guides</h2>
+<form id="guideForm" class="form-box" novalidate><h3>FORM 4 · Add tour guide account</h3>
+<div class="row2"><div class="form-group"><label for="gName">Full name *</label><input id="gName"></div><div class="form-group"><label for="gPhone">Phone *</label><input id="gPhone"></div></div>
+<div class="row2"><div class="form-group"><label for="gEmail">Email *</label><input type="email" id="gEmail"></div><div class="form-group"><label for="gPass">Password *</label><input type="password" id="gPass"></div></div>
+<button type="submit">Add Guide</button></form>
+<div class="panel"><h3>Guides</h3><ul class="item-list" id="guideList"></ul></div></section>
+
+<section id="aSite" class="panel-page"><h2>Website Information</h2>
+<form id="siteForm" class="form-box" novalidate><h3>FORM 5 · Announcement &amp; contact info</h3>
+<div class="form-group"><label for="annText">New announcement (shown on home page)</label><input id="annText"></div>
+<div class="row2"><div class="form-group"><label for="ctEmail">Contact email *</label><input type="email" id="ctEmail"></div><div class="form-group"><label for="ctPhone">Contact phone *</label><input id="ctPhone"></div></div>
+<button type="submit">Save</button></form>
+<div class="panel"><h3>Contact</h3><p id="contactView" class="muted"></p><h3 style="margin-top:14px">Announcements</h3><ul class="item-list" id="annList"></ul></div></section>
+</main></div>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body></html>
