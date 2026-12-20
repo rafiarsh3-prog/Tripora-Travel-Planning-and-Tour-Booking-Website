@@ -346,3 +346,22 @@ th {
 .cards-sm{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
 .how{counter-reset:s}.how .card-body::before{counter-increment:s;content:counter(s);display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;background:#111;color:#fff;margin-bottom:10px}
 @media(max-width:850px){.portal{grid-template-columns:1fr}.sidebar{display:flex;flex-wrap:wrap;padding:0;border-right:0}.sidebar button{width:auto;border-left:0;border-bottom:3px solid transparent}.sidebar button.active{border-bottom-color:#111}.stats.four,.cards-sm{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}}
+
+/* ===== additions for the PHP version ===== */
+.flash{padding:12px 7%;font-size:14px;border-bottom:1px solid #ddd;text-align:center}
+.flash.ok{background:#eaf6ea;color:#14501b}
+.flash.err{background:#fbeaea;color:#8b0000}
+.inline-form{display:inline-flex;gap:6px;align-items:center;margin:0}
+.inline-form input{width:auto;min-width:0;padding:5px 8px;font-size:12px}
+.inline-form input[type=number]{width:90px}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.footer-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;text-align:left;max-width:1150px;margin:auto}
+.footer-seg h2{font-size:22px;letter-spacing:2px}
+.footer-seg h4{margin-bottom:8px;font-size:15px;border-bottom:1px solid #444;padding-bottom:6px}
+.footer-seg a{color:#ccc;text-decoration:none}
+.footer-seg a:hover{text-decoration:underline}
+.footer-copy{border-top:1px solid #333;margin-top:24px;padding-top:14px}
+.checkline{display:flex;align-items:center;gap:8px;margin:6px 0 4px;font-size:14px}
+.checkline input{width:auto}
+@media(max-width:850px){.footer-cols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.footer-cols{grid-template-columns:1fr}}
