@@ -3,8 +3,8 @@
 
 $adminTeam = array(
     array(
-        'name' => 'Md Arshadul Alam Rafi',
-        'id' => 'Student ID: 23-53918-3'
+        'name' => 'Ariful Islam Nabil',
+        'id' => 'Student ID: 23-53782-3'
     )
 );
 
@@ -17,22 +17,22 @@ $travelerTeam = array(
 
 $hotelManagerTeam = array(
     array(
-        'name' => 'Nabil',
-        'id' => 'Student ID: 00-00000-0'
+        'name' => 'Ariful Islam Nabil',
+        'id' => 'Student ID: 23-53782-3'
     )
 );
 
 $tourGuideTeam = array(
     array(
-        'name' => 'Nabil',
-        'id' => 'Student ID: 00-00000-0'
+        'name' => 'Md Arshadul Alam Rafi',
+        'id' => 'Student ID: 23-53918-3'
     )
 );
 
 $transportProviderTeam = array(
     array(
-        'name' => 'Nabil',
-        'id' => 'Student ID: 00-00000-0'
+        'name' => 'Ariful Islam Nabil',
+        'id' => 'Student ID: 23-53782-3'
     )
 );
 
